@@ -1,0 +1,43 @@
+[Unit]
+Description=ONYX PRIVNOTE Backend (Zero-Knowledge encrypted notes)
+After=network.target tor.service
+Wants=tor.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/onyx-privnote/backend
+Environment=NODE_ENV=production
+Environment=PORT=3100
+Environment=HOST=127.0.0.1
+Environment=DB_PATH=/opt/onyx-privnote/data/notes.db
+# Per-note onion requires Tor ControlPort + cookie auth
+Environment=PER_NOTE_ONION=1
+Environment=TOR_CONTROL_PORT=9051
+Environment=TOR_CONTROL_HOST=127.0.0.1
+Environment=TOR_CONTROL_COOKIE=/run/tor/control.authcookie
+# Backend onion fallback (for metadata endpoint URL)
+# Set after Tor Hidden Service is up
+Environment=BACKEND_ONION=http://kmqwvjhdnxjue2mnd5uch44x2qfdlni5ld5vss6p5cwud2zse62lkfid.onion
+Environment=BACKEND_CLEARNET=http://130.61.23.30
+ExecStart=/usr/bin/node /opt/onyx-privnote/backend/server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/onyx-privnote.log
+StandardError=append:/var/log/onyx-privnote.log
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/onyx-privnote/data /var/log/onyx-privnote.log
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
