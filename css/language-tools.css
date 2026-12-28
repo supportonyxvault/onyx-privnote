@@ -40,6 +40,19 @@
   white-space: nowrap;
 }
 .language-tools-button:hover { background: var(--accent-hi); color: #061014; text-decoration: none; }
+.footer-right .footer-vault-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #061014;
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer-right .footer-vault-link:hover { background: var(--accent-hi); color: #061014; text-decoration: none; }
 .language-tools-note {
   flex-basis: 100%;
   color: var(--text-dim);
