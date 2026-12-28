@@ -8,8 +8,8 @@ const OnyxCrypto = (function() {
 
   const subtle = (window.crypto && window.crypto.subtle) ? window.crypto.subtle : null;
 
-  if (!subtle) {
-    throw new Error('WebCrypto API nicht verfuegbar. Bitte modernen Browser nutzen (Chrome, Firefox, Safari, Edge, Tor Browser).');
+  window.OnyxCryptoReady = !!subtle; if (false && !subtle) {
+    throw new Error('WebCrypto API nicht verfügbar. Bitte modernen Browser nutzen (Chrome, Firefox, Safari, Edge, Tor Browser).');
   }
 
   // ----- Random -----
@@ -31,7 +31,7 @@ const OnyxCrypto = (function() {
   }
 
   function hexToBytes(hex) {
-    if (hex.length % 2 !== 0) throw new Error('Ungueltige Hex-Laenge');
+    if (hex.length % 2 !== 0) throw new Error('Ungültige Hex-Laenge');
     const bytes = new Uint8Array(hex.length / 2);
     for (let i = 0; i < hex.length; i += 2) {
       bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
@@ -164,11 +164,11 @@ const OnyxCrypto = (function() {
   function parseFragment(fragment) {
     if (fragment.charAt(0) === '#') fragment = fragment.substring(1);
     const parts = fragment.split('.');
-    if (parts.length !== 2) throw new Error('Link ungueltig: Fragment-Format erwartet NoteID.Key');
+    if (parts.length !== 2) throw new Error('Link ungültig: Fragment-Format erwartet NoteID.Key');
     const noteId = hexToBytes(parts[0]);
     const aesKey = hexToBytes(parts[1]);
-    if (noteId.length !== 12) throw new Error('Link ungueltig: NoteID muss 12 Byte (24 Hex) sein');
-    if (aesKey.length !== 32) throw new Error('Link ungueltig: AES-Key muss 32 Byte (64 Hex) sein');
+    if (noteId.length !== 12) throw new Error('Link ungültig: NoteID muss 12 Byte (24 Hex) sein');
+    if (aesKey.length !== 32) throw new Error('Link ungültig: AES-Key muss 32 Byte (64 Hex) sein');
     return { noteId: noteId, aesKey: aesKey };
   }
 

@@ -60,12 +60,12 @@
     try {
       const fragment = window.location.hash || '';
       if (!fragment || fragment === '#') {
-        showError('Kein Link-Schluessel', 'Diese Seite muss mit dem vollstaendigen Nachrichten-Link aufgerufen werden (inkl. #...).');
+        showError('Kein Link-Schlüssel', 'Diese Seite muss mit dem vollständigen Nachrichten-Link aufgerufen werden (inkl. #...).');
         return null;
       }
       return OnyxCrypto.parseFragment(fragment);
     } catch (e) {
-      showError('Link ungueltig', e.message);
+      showError('Link ungültig', e.message);
       return null;
     }
   }
@@ -90,13 +90,13 @@
     const resp = await fetch(API_BASE + '/api/notes/' + noteIdHex + '/meta', {
       method: 'GET'
     });
-    if (resp.status === 404) throw new Error('Nachricht nicht gefunden (bereits gelesen, geloescht oder abgelaufen).');
+    if (resp.status === 404) throw new Error('Nachricht nicht gefunden (bereits gelesen, gelöscht oder abgelaufen).');
     if (!resp.ok) throw new Error('Server-Fehler: ' + resp.status);
     return resp.json();
   }
 
   async function fetchBlob(noteIdHex) {
-    loadingStatus.textContent = 'Verschluesselter Blob wird geladen und sofort auf dem Server geloescht...';
+    loadingStatus.textContent = 'Verschlüsselter Blob wird geladen und sofort auf dem Server gelöscht...';
     const resp = await fetch(API_BASE + '/api/notes/' + noteIdHex, {
       method: 'GET'
     });
@@ -243,7 +243,7 @@
         if (readTimerDuration > 0) {
           readTimerInfo.textContent = 'Du hast dann ' + readTimerDuration + ' Sekunden Zeit zu lesen.';
         } else {
-          readTimerInfo.textContent = 'Beim Oeffnen wird die Nachricht sofort geloescht.';
+          readTimerInfo.textContent = 'Beim Öffnen wird die Nachricht sofort gelöscht.';
         }
         showState(stateConfirm);
       }
@@ -264,7 +264,7 @@
     if (readTimerDuration > 0) {
       readTimerInfo.textContent = 'Du hast dann ' + readTimerDuration + ' Sekunden Zeit zu lesen.';
     } else {
-      readTimerInfo.textContent = 'Beim Oeffnen wird die Nachricht sofort geloescht.';
+      readTimerInfo.textContent = 'Beim Öffnen wird die Nachricht sofort gelöscht.';
     }
     showState(stateConfirm);
   });
@@ -274,7 +274,7 @@
     const pw = confirmReadBtn.getAttribute('data-pw') || '';
     confirmReadBtn.disabled = true;
     showState(stateLoading);
-    loadingStatus.textContent = 'Blob wird geladen und entschluesselt...';
+    loadingStatus.textContent = 'Blob wird geladen und entschlüsselt...';
 
     try {
       const noteIdHex = OnyxCrypto.bytesToHex(parsed.noteId);
@@ -290,7 +290,7 @@
         pwInput.value = '';
         pwInput.focus();
       } else {
-        showError('Entschluesselung fehlgeschlagen', e.message);
+        showError('Entschlüsselung fehlgeschlagen', e.message);
       }
     }
   });
@@ -305,7 +305,7 @@
 
   // Delete now button
   deleteNowBtn.addEventListener('click', function() {
-    if (!confirm('Nachricht jetzt sofort loeschen und Onion-Adresse deregistrieren?')) return;
+    if (!confirm('Nachricht jetzt sofort löschen und Onion-Adresse deregistrieren?')) return;
     destroyLocal();
   });
 

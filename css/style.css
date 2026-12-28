@@ -1150,3 +1150,8 @@ code {
   .crosspromo-icon { width: 90px; height: 90px; }
   .message-actions { flex-direction: column; }
 }
+
+/* ============================================
+   HOTFIX 2026-12-28: [hidden] muss display:flex überschreiben
+   ============================================ */
+[hidden] { display: none !important; }

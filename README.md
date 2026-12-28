@@ -1,132 +1,55 @@
-<div align="center">
+# ONYX PRIVNOTE V1
 
-<img src="assets/icon.png" width="180" alt="ONYX PRIVNOTE Logo">
+**Zero-Knowledge selbstzerstörende verschlüsselte Nachrichten** — Schwester-Produkt von [ONYX VAULT](https://github.com/supportonyxvault/onyxvault-website).
 
-# ONYX PRIVNOTE
+## Live
+- **Clearnet (GitHub Pages):** https://supportonyxvault.github.io/onyx-privnote/
+- **Darknet (Tor Onion):** http://kmqwvjhdnxjue2mnd5uch44x2qfdlni5ld5vss6p5cwud2zse62lkfid.onion
 
-**Zero-Knowledge selbstzerstörende Nachrichten.**
-Teil des [ONYX VAULT](https://github.com/supportonyxvault/onyxvault-website) Ökosystems.
+## Architektur
+- **Frontend:** Statisches HTML + Vanilla JS, WebCrypto API (AES-256-GCM)
+- **Backend:** Node.js + Express + better-sqlite3 + Tor Control Protocol (per-Note `.onion` via ADD_ONION)
+- **Zero-Knowledge:** Der Server sieht nur Ciphertext + Metadaten. AES-Schlüssel bleibt im URL-Fragment (nie an den Server übertragen).
+- **Mini-Server:** 1-Core Oracle VM genügt. Open Source unter AGPL-3.0.
 
-[Clearnet](https://onyx-privnote.github.io) · [Tor Hidden Service](#tor-zugang) · [In ONYX VAULT App](https://github.com/supportonyxvault/onyxvault-website)
-
-</div>
-
----
-
-## Was ist ONYX PRIVNOTE?
-
-Du schreibst eine Nachricht in deinen Browser. Dein Browser verschlüsselt sie **lokal** mit AES-256-GCM. Der verschlüsselte Blob geht an unseren Server. Der Schlüssel bleibt **nur im Link**. Du schickst den Link an den Empfänger (Signal, E-Mail, SMS, egal).
-
-Der Empfänger öffnet den Link → sein Browser entschlüsselt die Nachricht lokal → **die Nachricht ist danach weg**. Server, 3-fach überschrieben, kein Backup, keine Wiederherstellung.
-
-Der Server **sieht nie den Inhalt**. Das ist der Punkt.
-
-## Features V1
-
-- 🔐 **AES-256-GCM** clientseitige Verschlüsselung (WebCrypto API, nativ im Browser)
-- 🧅 **Eigene .onion-Adresse pro Nachricht** (via Tor Control Protocol `ADD_ONION`)
-- 🔑 **Optionales Passwort** zusätzlich zum Link-Key
-- ⏱️ **Zwei Timer:** TTL (Nachricht läuft nach X Zeit ab, auch ungelesen) + Read-Timer (nach Öffnen X Sekunden sichtbar)
-- 🎎 **Attachments** (JPG, PNG, PDF, TXT) — metadata-stripped, in 64 KB Chunks fragmentiert, einzeln verschlüsselt
-- 🎯 **Drag & Drop** über das Nachrichtenfeld
-- 🚨 **"Jetzt löschen"**-Button für manuellen Sofort-Wipe inkl. Onion-Deregistrierung
-- 💬 **"Jetzt antworten"**-Button beim Öffnen — erstellt neuen Privnote-Link zurück
-- 🚫 **Keine Wiederherstellung** — `DELETE` + `VACUUM` + 3-fach Blob-Überschreiben
-- 📵 **Kein Logging** — keine IPs, keine User-Agents, keine Timing-Logs
-- 🔄 **Rate-Limit** via In-Memory-Counter (keine IP-Speicherung)
-
-## Drei Zugangswege, identische Oberfläche
-
-| Weg | URL | Infrastruktur |
-|---|---|---|
-| **In ONYX VAULT App** | Button *"Privnote öffnen"* | WebView über Oracle-Onion-Proxy |
-| **Clearnet** (GitHub Pages) | `https://supportonyxvault.github.io/onyx-privnote` | Statisch, HTTPS, Subresource Integrity |
-| **Darknet** (Tor Hidden Service) | Veröffentlicht nach Live-Gang | Oracle VM eu-frankfurt-1 |
-
-## Sicherheits-Architektur
-
-### Link-Format
-
+## Repository
 ```
-https://onyx-privnote.<host>/n#<12_Hex_NoteID>.<64_Hex_AES_Key>
+/              — Frontend (served by GitHub Pages)
+/server/       — Node.js backend (deploy auf eigenem Server)
+/deploy/       — systemd + nginx + tor configs
 ```
 
-Alles hinter `#` ist das **URL-Fragment** — wird vom Browser **niemals** an den Server mitgesendet. Nur dein lokales JavaScript liest den Key.
-
-Entropie: 384 Bit. Praktisch unerratbar.
-
-### Krypto-Stack
-
-| Schritt | Verfahren | Wo |
-|---|---|---|
-| Schlüssel-Generation | `crypto.getRandomValues(32 bytes)` → AES-256 | Browser |
-| Verschlüsselung | AES-256-GCM (12-Byte Nonce, 16-Byte Tag) | Browser (WebCrypto API) |
-| Note-ID | `crypto.getRandomValues(12 bytes)` → 24 Hex | Browser |
-| Transport | HTTPS (Let's Encrypt) + Tor Hidden Service | Oracle VM |
-| Speicher | base64(Ciphertext + Nonce + Tag) + Metadata | SQLite (Oracle) |
-| Löschung | `DELETE` + `VACUUM` + 3-Pass Blob-Overwrite | Oracle |
-
-### Was der Server weiß
-
-Nur: Note-ID, Blob-Byte-Größe, Expiry-Zeitstempel. **Mehr nicht.**
-
-### Vertrauen durch Offenheit
-
-- **Open Source auf GitHub** — jeder kann prüfen was läuft
-- **Subresource Integrity Hashes** — Browser lehnt manipulierten Code ab
-- **Reproducible Build** — vergleich lokalen Build mit ausgeliefertem Code
-- **Keine Tracker, keine Analytics, keine Cookies**
-
-## Mini-Server-Konzept (ONYX VAULT)
-
-ONYX PRIVNOTE ist Teil von **ONYX VAULT** — dem P2P-Tor-Messenger wo **jedes Handy sein eigener Server ist**. Keine Mittelsmänner. Keine Metadaten-Sammlung. Keine Screenshots möglich. Direkte Nachrichten über Tor Hidden Services.
-
-➡️ **ONYX VAULT ausprobieren:** [onyxvault.de](https://github.com/supportonyxvault/onyxvault-website)
-
-## Tor-Zugang
-
-Für maximale Anonymität: **Tor Browser laden** → [torproject.org/download](https://www.torproject.org/download/)
-
-Der offizielle Tor Browser bringt alles mit: Tor-Routing, Fingerprint-Schutz, NoScript.
-
-Onion-Adresse von ONYX PRIVNOTE: *wird nach Live-Gang hier veröffentlicht*
-
-## Für Entwickler
-
-### Build
-
+## Self-Hosting
 ```bash
 git clone https://github.com/supportonyxvault/onyx-privnote
-cd onyx-privnote
-# Frontend
-cd frontend && npm install && npm run build
-# Backend
-cd backend && npm install && node server.js
+cd onyx-privnote/server
+npm install --production
+
+# Tor konfigurieren
+sudo tee -a /etc/tor/torrc < ../deploy/torrc-snippet.txt
+sudo systemctl restart tor
+sleep 5
+sudo cat /var/lib/tor/onyx-privnote/hostname   # <= neue .onion merken
+
+# Nginx
+sudo cp ../deploy/nginx-onyx-privnote.conf /etc/nginx/sites-available/onyx-privnote
+sudo ln -sf /etc/nginx/sites-available/onyx-privnote /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl restart nginx
+
+# Systemd
+sudo cp ../deploy/onyx-privnote.service /etc/systemd/system/
+# BACKEND_ONION= und BACKEND_CLEARNET= anpassen
+sudo systemctl daemon-reload
+sudo systemctl enable --now onyx-privnote
 ```
 
-### Reproducible Build
-
-```bash
-# Verifiziere dass der live-Code mit dem Source übereinstimmt:
-./scripts/verify-deployment.sh
-```
-
-### Architektur
-
-Siehe [ARCHITECTURE.md](ARCHITECTURE.md).
-
-### Threat Model & Security Audit
-
-Siehe [SECURITY.md](SECURITY.md).
+## Sicherheit
+- AES-256-GCM via nativer WebCrypto API (keine externen Libs)
+- 384 Bit Entropie im Link-Fragment (nie an Server)
+- Optionales PBKDF2-SHA256 (600k Runden) Password-Wrap
+- 3-Pass Secure-Delete + VACUUM auf SQLite
+- Pro Nachricht eine eigene v3 `.onion`-Adresse
+- Attachments: Metadaten-Strip (EXIF etc.), 64 KB Chunking
 
 ## Lizenz
-
-[AGPL-3.0](LICENSE) — Open Source, Copyleft, keine proprietären Forks.
-
----
-
-<div align="center">
-
-**ONYX PRIVNOTE** · Teil von [ONYX VAULT](https://github.com/supportonyxvault/onyxvault-website) · Made with 🖤 in Bielefeld
-
-</div>
+AGPL-3.0 — siehe LICENSE

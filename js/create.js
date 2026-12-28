@@ -102,7 +102,7 @@
       }
       const total = attachments.reduce(function(s, a) { return s + a.file.size; }, 0);
       if (total + file.size > OnyxAttachments.MAX_TOTAL_SIZE) {
-        alert('Gesamt-Groesse ueberschritten: ' + OnyxAttachments.humanSize(OnyxAttachments.MAX_TOTAL_SIZE) + ' max.');
+        alert('Gesamt-Größe überschritten: ' + OnyxAttachments.humanSize(OnyxAttachments.MAX_TOTAL_SIZE) + ' max.');
         return;
       }
       const id = 'a_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
@@ -177,7 +177,7 @@
   async function createNote() {
     const text = messageInput.value.trim();
     if (!text && attachments.length === 0) {
-      alert('Bitte Nachricht eingeben oder Datei anhaengen.');
+      alert('Bitte Nachricht eingeben oder Datei anhängen.');
       return;
     }
 
@@ -186,8 +186,8 @@
 
     try {
       // Step 1: Generate IDs and key
-      setProgress(5, 'Kryptografische Schluessel werden generiert...');
-      logStep('Random 32-Byte AES-256-Schluessel erzeugt');
+      setProgress(5, 'Kryptografische Schlüssel werden generiert...');
+      logStep('Random 32-Byte AES-256-Schlüssel erzeugt');
       const noteId = OnyxCrypto.randomBytes(12);
       const aesKey = OnyxCrypto.randomBytes(32);
       logStep('Random 12-Byte Nachrichten-ID erzeugt');
@@ -226,18 +226,18 @@
       };
       const payloadJson = JSON.stringify(payload);
       const payloadBytes = new TextEncoder().encode(payloadJson);
-      logStep('Payload-Groesse: ' + OnyxAttachments.humanSize(payloadBytes.length));
+      logStep('Payload-Größe: ' + OnyxAttachments.humanSize(payloadBytes.length));
 
       // Step 4: Encrypt (and optionally password-wrap)
-      setProgress(55, 'Nachricht wird nach AES-256-GCM Standard verschluesselt...');
+      setProgress(55, 'Nachricht wird nach AES-256-GCM Standard verschlüsselt...');
       let innerCiphertext = await OnyxCrypto.encrypt(payloadBytes, aesKey);
-      logStep('AES-256-GCM Verschluesselung abgeschlossen');
+      logStep('AES-256-GCM Verschlüsselung abgeschlossen');
 
       const password = passwordInput.value;
       const hasPassword = password.length > 0;
       let finalCiphertext;
       if (hasPassword) {
-        setProgress(70, 'Zusaetzliche Passwort-Schicht wird aufgelegt...');
+        setProgress(70, 'Zusätzliche Passwort-Schicht wird aufgelegt...');
         logStep('PBKDF2-SHA256 Key-Derivation (600.000 Runden)');
         finalCiphertext = await OnyxCrypto.encryptWithPassword(innerCiphertext, password);
         logStep('Passwort-Schutz aktiv');
@@ -246,7 +246,7 @@
       }
 
       // Step 5: POST to backend
-      setProgress(80, 'Verschluesselter Blob wird an Oracle-Node uebertragen (via Tor)...');
+      setProgress(80, 'Verschlüsselter Blob wird an Oracle-Node übertragen (via Tor)...');
       const bodyData = {
         id: OnyxCrypto.bytesToHex(noteId),
         blob: OnyxCrypto.bytesToBase64(finalCiphertext),
@@ -276,7 +276,7 @@
       const clearnetUrl = (result.clearnet_url || window.location.origin) + '/n#' + fragment;
       const onionUrl = result.onion_url ? result.onion_url + '/n#' + fragment : null;
 
-      setProgress(100, 'Nachricht wurde verschluesselt und liegt zum Abrufen ueber Link bereit. Selbstzerstoerungsmodus aktiv.');
+      setProgress(100, 'Nachricht wurde verschlüsselt und liegt zum Abrufen über Link bereit. Selbstzerstörungsmodus aktiv.');
       logStep('Fertig!', 'done');
 
       // Show result
@@ -293,7 +293,7 @@
         hideProgress();
         alert('Fehler beim Erstellen:\n\n' + err.message);
         sendBtn.disabled = false;
-      }, 2000);
+      }, 0);
     }
   }
 
