@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ONYX PRIVNOTE - VerschlÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼sselte Nachricht lesen">
+<meta name="description" content="ONYX PRIVNOTE - Verschlüsselte Nachricht lesen">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0a">
 <title>Nachricht lesen - ONYX PRIVNOTE</title>
@@ -40,11 +40,11 @@
   <section class="read-state" id="statePassword" hidden>
     <img src="assets/icon.png" class="read-icon" alt="">
     <h2>&#x1F511; Passwort erforderlich</h2>
-    <p>Diese Nachricht ist zusÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤tzlich mit einem Passwort geschuetzt.</p>
+    <p>Diese Nachricht ist zusätzlich mit einem Passwort geschuetzt.</p>
     <form id="passwordForm" class="password-form">
       <input type="password" id="pwInput" class="option-input" placeholder="Passwort eingeben" autocomplete="off" required autofocus>
       <button type="submit" class="send-btn">
-        <span class="send-btn-text">EntschlÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼sseln</span>
+        <span class="send-btn-text">Entschlüsseln</span>
         <span class="send-btn-icon">&#x1F513;</span>
       </button>
     </form>
@@ -55,7 +55,7 @@
   <section class="read-state" id="stateConfirm" hidden>
     <img src="assets/icon.png" class="read-icon" alt="">
     <h2>Nachricht bereit</h2>
-    <p>Beim Lesen wird die Nachricht <strong>unwiederbringlich gelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶scht</strong>.</p>
+    <p>Beim Lesen wird die Nachricht <strong>unwiederbringlich gelöscht</strong>.</p>
     <p class="muted" id="readTimerInfo"></p>
     <button type="button" class="send-btn" id="confirmReadBtn">
       <span class="send-btn-text">Jetzt lesen</span>
@@ -69,17 +69,17 @@
       <div class="message-header">
         <div class="message-header-left">
           <img src="assets/icon.png" class="message-icon" alt="">
-          <span class="message-badge">EntschlÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼sselt &#x2713;</span>
+          <span class="message-badge">Entschlüsselt &#x2713;</span>
         </div>
         <div class="message-timer" id="messageTimer" hidden>
-          SelbstzerstÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶rung in <strong id="countdownSec">0</strong>s
+          Selbstzerstörung in <strong id="countdownSec">0</strong>s
         </div>
       </div>
 
       <div class="message-content" id="messageContent"></div>
 
       <div class="message-attachments" id="messageAttachments" hidden>
-        <h3>AnhÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤nge</h3>
+        <h3>Anhänge</h3>
         <div id="attachmentsDownload"></div>
       </div>
 
@@ -88,7 +88,7 @@
           &#x1F4AC; Jetzt antworten
         </button>
         <button type="button" class="action-btn action-delete" id="deleteNowBtn">
-          &#x1F5D1;&#xFE0F; Jetzt lÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶schen
+          &#x1F5D1;&#xFE0F; Jetzt löschen
         </button>
       </div>
     </div>
@@ -97,8 +97,8 @@
   <!-- DELETED -->
   <section class="read-state" id="stateDeleted" hidden>
     <div class="deleted-icon">&#x1F5D1;&#xFE0F;</div>
-    <h2>Nachricht gelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶scht</h2>
-    <p class="muted">Blob 3-fach ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼berschrieben. Onion-Adresse deregistriert. Keine Wiederherstellung mÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶glich.</p>
+    <h2>Nachricht gelöscht</h2>
+    <p class="muted">Blob 3-fach überschrieben. Onion-Adresse deregistriert. Keine Wiederherstellung möglich.</p>
     <a href="/" class="send-btn">
       <span class="send-btn-text">Neue Nachricht erstellen</span>
       <span class="send-btn-icon">&#x2795;</span>
