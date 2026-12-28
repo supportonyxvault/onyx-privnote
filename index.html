@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ONYX PRIVNOTE - Zero-Knowledge selbstzerstoerende Nachrichten. Verschluesselt im Browser. Server sieht nie den Inhalt. Teil des ONYX VAULT Oekosystems.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0a">
+<title>ONYX PRIVNOTE - Zero-Knowledge Selbstzerstoerende Nachrichten</title>
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<!-- Content Security Policy - no inline scripts, no external resources except self -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http:;">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <img src="assets/icon.png" alt="ONYX PRIVNOTE" class="brand-icon">
+      <span class="brand-text">ONYX <span class="brand-accent">PRIVNOTE</span></span>
+    </a>
+    <nav class="header-nav">
+      <a href="https://github.com/supportonyxvault/onyxvault-website" class="nav-btn" target="_blank" rel="noopener">
+        <span class="nav-icon">&#x1F6E1;</span> ONYX VAULT Messenger
+      </a>
+      <a href="https://www.torproject.org/download/" class="nav-btn nav-btn-tor" target="_blank" rel="noopener">
+        <span class="nav-icon">&#x1F9C5;</span> Tor Browser laden
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <img src="assets/icon.png" alt="ONYX PRIVNOTE Logo" class="hero-icon">
+    <h1 class="hero-title">
+      Nachrichten, die sich <span class="accent">selbst zerstoeren</span>.
+    </h1>
+    <p class="hero-sub">
+      Verschluesselt in deinem Browser. Der Server sieht niemals den Inhalt.<br>
+      Nach dem Lesen: 3-fach ueberschrieben, unwiederbringlich geloescht.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">&#x1F510; AES-256-GCM</span>
+      <span class="badge">&#x1F9C5; Eigene .onion pro Nachricht</span>
+      <span class="badge">&#x1F512; Zero-Knowledge</span>
+      <span class="badge">&#x1F4F5; Keine Logs</span>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE FORM -->
+<main class="main">
+  <section class="create-card" id="createCard">
+    <h2 class="section-title">Neue Nachricht erstellen</h2>
+
+    <!-- Message textarea with drag-drop -->
+    <div class="dropzone" id="dropzone">
+      <textarea
+        id="messageInput"
+        class="message-input"
+        placeholder="Schreibe deine Nachricht... oder ziehe Dateien hier rein (JPG, PNG, PDF, TXT)"
+        maxlength="65536"
+        rows="8"></textarea>
+      <div class="dropzone-overlay" id="dropzoneOverlay">
+        <div class="dropzone-overlay-text">
+          &#x1F4C1; Datei hier fallen lassen
+        </div>
+      </div>
+    </div>
+
+    <!-- Char counter -->
+    <div class="char-counter">
+      <span id="charCount">0</span> / 65.536 Zeichen
+    </div>
+
+    <!-- Attachments -->
+    <div class="attachments-wrap">
+      <button type="button" class="attach-btn" id="attachBtn" title="Datei anhaengen">
+        <span class="attach-icon">&#x1F4CE;</span> Datei anhaengen
+      </button>
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,application/pdf,text/plain" multiple hidden>
+      <div class="attachments-list" id="attachmentsList"></div>
+    </div>
+
+    <!-- Options -->
+    <div class="options-grid">
+
+      <!-- TTL (expiry) -->
+      <div class="option-group">
+        <label class="option-label">
+          &#x23F1;&#xFE0F; Ablaufzeit (wenn ungelesen)
+        </label>
+        <select id="ttlSelect" class="option-select">
+          <option value="3600">1 Stunde</option>
+          <option value="86400" selected>24 Stunden</option>
+          <option value="604800">7 Tage</option>
+          <option value="2592000">30 Tage</option>
+        </select>
+      </div>
+
+      <!-- Read-timer -->
+      <div class="option-group">
+        <label class="option-label">
+          &#x1F4A5; Selbstzerstoerung nach Lesen
+        </label>
+        <select id="readTimerSelect" class="option-select">
+          <option value="0" selected>Sofort (einmal lesen)</option>
+          <option value="60">60 Sekunden</option>
+          <option value="120">2 Minuten</option>
+          <option value="300">5 Minuten</option>
+        </select>
+      </div>
+
+      <!-- Password -->
+      <div class="option-group option-group-wide">
+        <label class="option-label">
+          &#x1F511; Zusaetzliches Passwort (optional)
+        </label>
+        <input type="password" id="passwordInput" class="option-input" placeholder="Passwort - Empfaenger muss es wissen" autocomplete="new-password">
+        <small class="option-hint">Wird nicht uebertragen. Teile es getrennt vom Link.</small>
+      </div>
+
+    </div>
+
+    <!-- Send button -->
+    <button type="button" class="send-btn" id="sendBtn">
+      <span class="send-btn-text">Verschluesseln &amp; Link erstellen</span>
+      <span class="send-btn-icon">&#x1F680;</span>
+    </button>
+
+  </section>
+
+  <!-- PROGRESS OVERLAY -->
+  <div class="progress-overlay" id="progressOverlay" hidden>
+    <div class="progress-box">
+      <img src="assets/icon.png" class="progress-icon" alt="">
+      <h3 class="progress-title">Nachricht wird verschluesselt</h3>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progressBar"></div>
+        <div class="progress-percent" id="progressPercent">0%</div>
+      </div>
+      <div class="progress-status" id="progressStatus">Starte...</div>
+      <ul class="progress-log" id="progressLog"></ul>
+    </div>
+  </div>
+
+  <!-- SUCCESS CARD -->
+  <section class="success-card" id="successCard" hidden>
+    <div class="success-header">
+      <div class="success-check">&#x2705;</div>
+      <h2>Nachricht bereit zum Versand</h2>
+      <p class="success-sub">Selbstzerstoerungsmodus aktiv.</p>
+    </div>
+
+    <div class="link-box">
+      <label class="link-label">Dein einmaliger Link:</label>
+      <div class="link-input-wrap">
+        <input type="text" id="resultLink" class="link-input" readonly>
+        <button type="button" class="link-copy-btn" id="copyLinkBtn" title="In Zwischenablage kopieren">
+          <span id="copyLinkIcon">&#x1F4CB;</span> Kopieren
+        </button>
+      </div>
+    </div>
+
+    <div class="onion-box" id="onionBox" hidden>
+      <label class="link-label">Onion-Adresse (Tor Browser):</label>
+      <div class="link-input-wrap">
+        <input type="text" id="resultOnion" class="link-input" readonly>
+        <button type="button" class="link-copy-btn" id="copyOnionBtn">
+          <span>&#x1F4CB;</span> Kopieren
+        </button>
+      </div>
+    </div>
+
+    <div class="success-info">
+      <p>&#x26A0;&#xFE0F; <strong>Teile den Link nur ueber sichere Kanaele</strong> (Signal, verschluesselte E-Mail). Jeder mit dem Link kann die Nachricht einmal lesen.</p>
+      <p>&#x1F510; Der AES-Schluessel steckt im Link-Fragment (hinter #) und erreicht unseren Server niemals.</p>
+    </div>
+
+    <button type="button" class="new-note-btn" id="newNoteBtn">Neue Nachricht erstellen</button>
+  </section>
+
+</main>
+
+<!-- INFO SECTIONS -->
+<section class="info-section">
+  <div class="info-inner">
+
+    <h2 class="section-title">Wie funktioniert ONYX PRIVNOTE?</h2>
+
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h3>Du schreibst</h3>
+        <p>Nachricht + optionale Dateien im Browser. Der Browser verschluesselt alles lokal mit AES-256-GCM.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h3>Server speichert verschluesselt</h3>
+        <p>Nur der verschluesselte Blob geht an unsere Oracle VM. Der Server sieht nie den Inhalt, nie deinen Schluessel.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h3>Link mit Schluessel im Fragment</h3>
+        <p>Der AES-Schluessel steht hinter dem <code>#</code> im Link. Fragmente werden von Browsern nie an Server geschickt.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h3>Empfaenger liest - Nachricht weg</h3>
+        <p>Nach dem Lesen: Blob auf dem Server 3-fach ueberschrieben + geloescht. Keine Wiederherstellung.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Sicherheitsregeln</h2>
+
+    <div class="security-grid">
+      <div class="security-card">
+        <h3>&#x1F510; AES-256-GCM clientseitig</h3>
+        <p>Native WebCrypto API im Browser. Military-grade Verschluesselung, kein externes Crypto-JavaScript.</p>
+      </div>
+      <div class="security-card">
+        <h3>&#x1F9C5; Eigene .onion pro Nachricht</h3>
+        <p>Via Tor Control Protocol <code>ADD_ONION</code>. Jede Nachricht bekommt ihre eigene Adresse im Tor-Netz.</p>
+      </div>
+      <div class="security-card">
+        <h3>&#x23F1;&#xFE0F; Zwei Timer</h3>
+        <p><strong>TTL:</strong> loescht ungelesene Nachrichten nach Zeit X. <strong>Read-Timer:</strong> loescht nach dem Oeffnen.</p>
+      </div>
+      <div class="security-card">
+        <h3>&#x1F511; Optionales Passwort</h3>
+        <p>Zusaetzlich zum Link-Key. Selbst wer den Link abfaengt kommt nicht rein.</p>
+      </div>
+      <div class="security-card">
+        <h3>&#x1F4F5; Keine Logs</h3>
+        <p>Keine IPs, keine User-Agents, keine Timings. Rate-Limit nur ueber In-Memory-Counter.</p>
+      </div>
+      <div class="security-card">
+        <h3>&#x1F527; Open Source</h3>
+        <p>Kompletter Code auf GitHub. Subresource Integrity + Reproducible Build. Verify was du nutzt.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ONYX VAULT CROSS-PROMO -->
+<section class="crosspromo">
+  <div class="crosspromo-inner">
+    <img src="assets/icon.png" alt="" class="crosspromo-icon">
+    <div class="crosspromo-text">
+      <h2>Teil des ONYX VAULT Oekosystems</h2>
+      <p><strong>Jedes Handy sein eigener Server.</strong> Keine Mittelsmaenner. Keine Metadaten-Sammlung. Keine Screenshots. P2P-Nachrichten direkt ueber Tor Hidden Services.</p>
+      <p>ONYX PRIVNOTE ist das Schwesterprodukt fuer Einmal-Nachrichten an jeden - auch an Leute ohne App.</p>
+      <a href="https://github.com/supportonyxvault/onyxvault-website" class="crosspromo-btn" target="_blank" rel="noopener">
+        &#x1F6E1; ONYX VAULT Messenger ansehen &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <img src="assets/icon.png" alt="" class="footer-icon">
+      <div>
+        <div class="footer-brand">ONYX PRIVNOTE</div>
+        <div class="footer-tag">Zero-Knowledge. Open Source. AGPL-3.0.</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/supportonyxvault/onyx-privnote" target="_blank" rel="noopener">GitHub (Source)</a>
+      <a href="https://github.com/supportonyxvault/onyx-privnote/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+      <a href="https://github.com/supportonyxvault/onyx-privnote/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Architektur</a>
+      <a href="https://www.torproject.org/download/" target="_blank" rel="noopener">Tor Browser</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts - no inline! -->
+<script src="js/crypto.js"></script>
+<script src="js/attachments.js"></script>
+<script src="js/create.js"></script>
+</body>
+</html>
