@@ -3,16 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ONYX PRIVNOTE - Zero-Knowledge selbstzerstÃƒÂ¶rende Nachrichten. VerschlÃƒÂ¼sselt im Browser. Server sieht nie den Inhalt. Teil des ONYX VAULT Oekosystems.">
+<meta name="description" content="ONYX PRIVNOTE - Zero-Knowledge selbstzerstörende Nachrichten. Verschlüsselt im Browser. Server sieht nie den Inhalt. Teil des ONYX VAULT Ökosystems.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0a0a0a">
-<title>ONYX PRIVNOTE - Zero-Knowledge SelbstzerstÃƒÂ¶rende Nachrichten</title>
+<title>ONYX PRIVNOTE - Zero-Knowledge Selbstzerstörende Nachrichten</title>
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="css/style.css?v=1798448039">
 <!-- Content Security Policy - no inline scripts, no external resources except self -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http:;">
   <meta name="api-base" content="https://onyxvault-note.hulkcoinprojekt.workers.dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -40,11 +43,11 @@
   <div class="hero-inner">
     <img src="assets/icon.png" alt="ONYX PRIVNOTE Logo" class="hero-icon">
     <h1 class="hero-title">
-      Nachrichten, die sich <span class="accent">selbst zerstÃƒÂ¶ren</span>.
+      Nachrichten, die sich <span class="accent">selbst zerstören</span>.
     </h1>
     <p class="hero-sub">
-      VerschlÃƒÂ¼sselt in deinem Browser. Der Server sieht niemals den Inhalt.<br>
-      Nach dem Lesen: 3-fach ÃƒÂ¼berschrieben, unwiederbringlich gelÃƒÂ¶scht.
+      Verschlüsselt in deinem Browser. Der Server sieht niemals den Inhalt.<br>
+      Nach dem Lesen: 3-fach überschrieben, unwiederbringlich gelöscht.
     </p>
     <div class="hero-badges">
       <span class="badge">&#x1F510; AES-256-GCM</span>
@@ -82,8 +85,8 @@
 
     <!-- Attachments -->
     <div class="attachments-wrap">
-      <button type="button" class="attach-btn" id="attachBtn" title="Datei anhÃƒÂ¤ngen">
-        <span class="attach-icon">&#x1F4CE;</span> Datei anhÃƒÂ¤ngen
+      <button type="button" class="attach-btn" id="attachBtn" title="Datei anhängen">
+        <span class="attach-icon">&#x1F4CE;</span> Datei anhängen
       </button>
       <input type="file" id="fileInput" accept="image/jpeg,image/png,application/pdf,text/plain" multiple hidden>
       <div class="attachments-list" id="attachmentsList"></div>
@@ -108,7 +111,7 @@
       <!-- Read-timer -->
       <div class="option-group">
         <label class="option-label">
-          &#x1F4A5; SelbstzerstÃƒÂ¶rung nach Lesen
+          &#x1F4A5; Selbstzerstörung nach Lesen
         </label>
         <select id="readTimerSelect" class="option-select">
           <option value="0" selected>Sofort (einmal lesen)</option>
@@ -121,17 +124,17 @@
       <!-- Password -->
       <div class="option-group option-group-wide">
         <label class="option-label">
-          &#x1F511; ZusÃƒÂ¤tzliches Passwort (optional)
+          &#x1F511; Zusätzliches Passwort (optional)
         </label>
         <input type="password" id="passwordInput" class="option-input" placeholder="Passwort - Empfaenger muss es wissen" autocomplete="new-password">
-        <small class="option-hint">Wird nicht ÃƒÂ¼bertragen. Teile es getrennt vom Link.</small>
+        <small class="option-hint">Wird nicht übertragen. Teile es getrennt vom Link.</small>
       </div>
 
     </div>
 
     <!-- Send button -->
     <button type="button" class="send-btn" id="sendBtn">
-      <span class="send-btn-text">VerschlÃƒÂ¼sseln &amp; Link erstellen</span>
+      <span class="send-btn-text">Verschlüsseln &amp; Link erstellen</span>
       <span class="send-btn-icon">&#x1F680;</span>
     </button>
 
@@ -141,7 +144,7 @@
   <div class="progress-overlay" id="progressOverlay" hidden>
     <div class="progress-box">
       <img src="assets/icon.png" class="progress-icon" alt="">
-      <h3 class="progress-title">Nachricht wird verschlÃƒÂ¼sselt</h3>
+      <h3 class="progress-title">Nachricht wird verschlüsselt</h3>
       <div class="progress-bar-outer">
         <div class="progress-bar-inner" id="progressBar"></div>
         <div class="progress-percent" id="progressPercent">0%</div>
@@ -156,7 +159,7 @@
     <div class="success-header">
       <div class="success-check">&#x2705;</div>
       <h2>Nachricht bereit zum Versand</h2>
-      <p class="success-sub">SelbstzerstÃƒÂ¶rungsmodus aktiv.</p>
+      <p class="success-sub">Selbstzerstörungsmodus aktiv.</p>
     </div>
 
     <div class="link-box">
@@ -180,8 +183,8 @@
     </div>
 
     <div class="success-info">
-      <p>&#x26A0;&#xFE0F; <strong>Teile den Link nur ÃƒÂ¼ber sichere Kanaele</strong> (Signal, verschlÃƒÂ¼sselte E-Mail). Jeder mit dem Link kann die Nachricht einmal lesen.</p>
-      <p>&#x1F510; Der AES-SchlÃƒÂ¼ssel steckt im Link-Fragment (hinter #) und erreicht unseren Server niemals.</p>
+      <p>&#x26A0;&#xFE0F; <strong>Teile den Link nur über sichere Kanaele</strong> (Signal, verschlüsselte E-Mail). Jeder mit dem Link kann die Nachricht einmal lesen.</p>
+      <p>&#x1F510; Der AES-Schlüssel steckt im Link-Fragment (hinter #) und erreicht unseren Server niemals.</p>
     </div>
 
     <button type="button" class="new-note-btn" id="newNoteBtn">Neue Nachricht erstellen</button>
@@ -199,22 +202,22 @@
       <div class="flow-step">
         <div class="flow-num">1</div>
         <h3>Du schreibst</h3>
-        <p>Nachricht + optionale Dateien im Browser. Der Browser verschlÃƒÂ¼sselt alles lokal mit AES-256-GCM.</p>
+        <p>Nachricht + optionale Dateien im Browser. Der Browser verschlüsselt alles lokal mit AES-256-GCM.</p>
       </div>
       <div class="flow-step">
         <div class="flow-num">2</div>
-        <h3>Server speichert verschlÃƒÂ¼sselt</h3>
-        <p>Nur der verschlÃƒÂ¼sselte Blob geht an unsere Oracle VM. Der Server sieht nie den Inhalt, nie deinen SchlÃƒÂ¼ssel.</p>
+        <h3>Server speichert verschlüsselt</h3>
+        <p>Nur der verschlüsselte Blob geht an unsere Oracle VM. Der Server sieht nie den Inhalt, nie deinen Schlüssel.</p>
       </div>
       <div class="flow-step">
         <div class="flow-num">3</div>
-        <h3>Link mit SchlÃƒÂ¼ssel im Fragment</h3>
-        <p>Der AES-SchlÃƒÂ¼ssel steht hinter dem <code>#</code> im Link. Fragmente werden von Browsern nie an Server geschickt.</p>
+        <h3>Link mit Schlüssel im Fragment</h3>
+        <p>Der AES-Schlüssel steht hinter dem <code>#</code> im Link. Fragmente werden von Browsern nie an Server geschickt.</p>
       </div>
       <div class="flow-step">
         <div class="flow-num">4</div>
         <h3>Empfaenger liest - Nachricht weg</h3>
-        <p>Nach dem Lesen: Blob auf dem Server 3-fach ÃƒÂ¼berschrieben + gelÃƒÂ¶scht. Keine Wiederherstellung.</p>
+        <p>Nach dem Lesen: Blob auf dem Server 3-fach überschrieben + gelöscht. Keine Wiederherstellung.</p>
       </div>
     </div>
 
@@ -223,7 +226,7 @@
     <div class="security-grid">
       <div class="security-card">
         <h3>&#x1F510; AES-256-GCM clientseitig</h3>
-        <p>Native WebCrypto API im Browser. Military-grade VerschlÃƒÂ¼sselung, kein externes Crypto-JavaScript.</p>
+        <p>Native WebCrypto API im Browser. Military-grade Verschlüsselung, kein externes Crypto-JavaScript.</p>
       </div>
       <div class="security-card">
         <h3>&#x1F9C5; Eigene .onion pro Nachricht</h3>
@@ -231,15 +234,15 @@
       </div>
       <div class="security-card">
         <h3>&#x23F1;&#xFE0F; Zwei Timer</h3>
-        <p><strong>TTL:</strong> lÃƒÂ¶scht ungelesene Nachrichten nach Zeit X. <strong>Read-Timer:</strong> lÃƒÂ¶scht nach dem Ãƒâ€“ffnen.</p>
+        <p><strong>TTL:</strong> löscht ungelesene Nachrichten nach Zeit X. <strong>Read-Timer:</strong> löscht nach dem Öffnen.</p>
       </div>
       <div class="security-card">
         <h3>&#x1F511; Optionales Passwort</h3>
-        <p>ZusÃƒÂ¤tzlich zum Link-Key. Selbst wer den Link abfaengt kommt nicht rein.</p>
+        <p>Zusätzlich zum Link-Key. Selbst wer den Link abfaengt kommt nicht rein.</p>
       </div>
       <div class="security-card">
         <h3>&#x1F4F5; Keine Logs</h3>
-        <p>Keine IPs, keine User-Agents, keine Timings. Rate-Limit nur ÃƒÂ¼ber In-Memory-Counter.</p>
+        <p>Keine IPs, keine User-Agents, keine Timings. Rate-Limit nur über In-Memory-Counter.</p>
       </div>
       <div class="security-card">
         <h3>&#x1F527; Open Source</h3>
@@ -251,15 +254,15 @@
 </section>
 
 <!-- ONYX VAULT CROSS-PROMO -->
-<section class="crosspromo">
+<section class="crosspromo-card">
   <div class="crosspromo-inner">
-    <img src="assets/icon.png" alt="" class="crosspromo-icon">
+    <img src="assets/vault-logo.png" alt="ONYX VAULT" class="crosspromo-icon-img">
     <div class="crosspromo-text">
-      <h2>Teil des ONYX VAULT Oekosystems</h2>
-      <p><strong>Jedes Handy sein eigener Server.</strong> Keine Mittelsmaenner. Keine Metadaten-Sammlung. Keine Screenshots. P2P-Nachrichten direkt ÃƒÂ¼ber Tor Hidden Services.</p>
-      <p>ONYX PRIVNOTE ist das Schwesterprodukt fÃƒÂ¼r Einmal-Nachrichten an jeden - auch an Leute ohne App.</p>
+      <h2>Teil des ONYX VAULT Ökosystems</h2>
+      <p><strong>Jedes Handy sein eigener Server.</strong> Keine Mittelsmänner. Keine Metadaten-Sammlung. Keine Screenshots. P2P-Nachrichten direkt über Tor Hidden Services.</p>
+      <p>ONYX PRIVNOTE ist das Schwesterprodukt für Einmal-Nachrichten an jeden &mdash; auch an Leute ohne App.</p>
       <a href="http://hatkurywtiud5yxaevt3orecdxjccfst4u7xmcvmegpapacegtdv5dqd.onion" class="crosspromo-btn" target="_blank" rel="noopener">
-        &#x1F6E1; ONYX VAULT Messenger ansehen &rarr;
+        <span class="onyx">ONYX</span> <span class="vault">VAULT</span> Messenger ansehen &rarr;
       </a>
     </div>
   </div>

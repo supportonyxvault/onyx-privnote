@@ -1155,3 +1155,106 @@ code {
    HOTFIX 2026-12-28: [hidden] muss display:flex überschreiben
    ============================================ */
 [hidden] { display: none !important; }
+
+/* ============================================================
+   ONYX VAULT Styling-Match (Cinzel/Rajdhani + Teal Glow)
+   Added 2026-12-28 to match the sister site look
+   ============================================================ */
+:root {
+  --vault-teal: #00e5ff;
+  --vault-teal-glow: rgba(0, 229, 255, 0.4);
+}
+
+body {
+  font-family: 'Rajdhani', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  line-height: 1.7;
+}
+
+/* Header-Brand wie bei VAULT */
+.brand-icon {
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px var(--vault-teal-glow));
+}
+.brand-text {
+  font-family: 'Cinzel', serif !important;
+  font-size: 28px !important;
+  letter-spacing: 4px !important;
+  color: #ffffff !important;
+}
+.brand-accent {
+  color: var(--vault-teal) !important;
+  text-shadow: 0 0 20px var(--vault-teal-glow) !important;
+}
+
+/* Hero-Title + weitere Headings in Cinzel */
+.hero-title, h1, h2 {
+  font-family: 'Cinzel', serif !important;
+  letter-spacing: 2px;
+}
+
+/* Cross-Promo Card wie VAULT */
+.crosspromo-card {
+  margin: 48px 0 32px;
+  padding: 32px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(5, 5, 7, 0.9));
+  border: 2px solid var(--vault-teal);
+  box-shadow: 0 0 60px rgba(0, 229, 255, 0.15);
+}
+.crosspromo-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.crosspromo-icon-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 25px var(--vault-teal-glow));
+  flex-shrink: 0;
+}
+.crosspromo-text {
+  flex: 1;
+  min-width: 260px;
+}
+.crosspromo-text h2 {
+  font-family: 'Cinzel', serif !important;
+  font-size: 24px;
+  color: var(--vault-teal);
+  text-shadow: 0 0 20px var(--vault-teal-glow);
+  margin: 0 0 12px;
+  letter-spacing: 2px;
+}
+.crosspromo-text p {
+  color: var(--silver);
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.crosspromo-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 14px 28px;
+  background: var(--vault-teal);
+  color: #050507 !important;
+  text-decoration: none;
+  border-radius: 8px;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+}
+.crosspromo-btn:hover {
+  box-shadow: 0 0 30px var(--vault-teal-glow);
+  transform: translateY(-2px);
+}
+.crosspromo-btn .onyx { color: #050507; }
+.crosspromo-btn .vault { color: #050507; font-weight: 700; }
+
+@media (max-width: 640px) {
+  .crosspromo-inner { gap: 20px; text-align: center; }
+  .crosspromo-icon-img { width: 72px; height: 72px; margin: 0 auto; }
+  .crosspromo-text h2 { font-size: 20px; }
+}
