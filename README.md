@@ -1,5 +1,19 @@
 # ONYX PRIVNOTE V1
 
+## 📂 Alle Unterseiten
+
+| Seite | Zweck | Tor-Link | Clearnet-Link |
+|---|---|---|---|
+| **Übersicht** | Konzept, Sicherheits-Schichten | [.onion/index](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/index.html) | [github.io/index](https://supportonyxvault.github.io/onyxvault-website/index.html) |
+| **Registrierung** | Reg-QR → Master-QR Transformation | [.onion/register](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/register.html) | [github.io/register](https://supportonyxvault.github.io/onyxvault-website/register.html) |
+| **Recovery** | PIN-Reset via Master-QR | [.onion/recovery](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/recovery.html) | [github.io/recovery](https://supportonyxvault.github.io/onyxvault-website/recovery.html) |
+| **Kill Switch** | Remote-Wipe via Master-QR | [.onion/killswitch](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/killswitch.html) | [github.io/killswitch](https://supportonyxvault.github.io/onyxvault-website/killswitch.html) |
+| **SaveCard-Generator** | Notfall-Karte für Vertrauensperson | [.onion/savecard](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/savecard.html) | [github.io/savecard](https://supportonyxvault.github.io/onyxvault-website/savecard.html) |
+| **SaveCard-Trigger** | QR-Scan → Killswitch (via SaveCard-QR) | [.onion/savetrigger](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/savetrigger.html) | [github.io/savetrigger](https://supportonyxvault.github.io/onyxvault-website/savetrigger.html) |
+| **Tor-Gate** | Auto-Detect Tor Browser + Fallback | [.onion/tor-gate](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/tor-gate.html) | [github.io/tor-gate](https://supportonyxvault.github.io/onyxvault-website/tor-gate.html) |
+| **Impressum** | TMG § 5 | [.onion/impressum](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/impressum.html) | [github.io/impressum](https://supportonyxvault.github.io/onyxvault-website/impressum.html) |
+| **Datenschutz** | DSGVO-Erklärung | [.onion/datenschutz](http://gkxjozyouiypb2gx5okxekid2mmlxfvzmup7usztsv2pwnr2wnajmoad.onion/datenschutz.html) | [github.io/datenschutz](https://supportonyxvault.github.io/onyxvault-website/datenschutz.html) |
+
 **Zero-Knowledge selbstzerstörende verschlüsselte Nachrichten** — Schwester-Produkt von [ONYX VAULT](https://github.com/supportonyxvault/onyxvault-website).
 
 ## Live
